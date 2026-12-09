@@ -1,25 +1,41 @@
-# visionasistente
+# Visión AI
 
-A new Flutter project.
+**Asistente de voz en español diseñado para facilitar la interacción con el teléfono a personas con baja visión.**
 
-## Activación por voz
+Con Visión AI puedes preguntar la hora o la fecha y escuchar un texto que escribas o pegues en la aplicación. Cada respuesta aparece en pantalla y se reproduce en voz alta.
 
-En la pantalla principal, activa **«Oye Visión»** y concede el permiso del micrófono.
-Luego di «Oye Visión» seguido de un comando, por ejemplo «Oye Visión, ¿qué hora es?».
-También puedes decir solo la frase y dar el comando después. La escucha funciona
-mientras la aplicación está abierta y se pausa al salir de ella; usa el botón para
-desactivarla cuando quieras.
+## Pruébalo con tu voz
 
-## Getting Started
+Pulsa **Hablar con Visión AI** y di un comando. También puedes activar **«Oye Visión»** para decir la frase y el comando juntos, o decir la frase primero y esperar a que la app te escuche.
 
-This project is a starting point for a Flutter application.
+| Puedes decir | Qué hace |
+| --- | --- |
+| «Oye Visión, ¿qué hora es?» | Te dice la hora del dispositivo. |
+| «Oye Visión, ¿qué día es hoy?» | Te dice la fecha. |
+| «Oye Visión, lee el texto» | Lee el contenido del campo **Texto para leer**. |
+| «Oye Visión, ayuda» | Enumera los comandos disponibles. |
 
-A few resources to get you started if this is your first Flutter project:
+La escucha por frase de activación se pausa cuando la aplicación pasa a segundo plano. Puedes desactivar **«Oye Visión»** o pulsar **Detener** desde la pantalla principal.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Ejecutar en local
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Necesitas **Flutter con Dart 3.13.3 o posterior dentro de la serie 3.x**. Para probar los comandos de voz, usa un teléfono con micrófono y concede los permisos que solicite la aplicación.
+
+```bash
+git clone https://github.com/yeisonpabon/visionasistente.git
+cd visionasistente
+flutter pub get
+flutter run
+```
+
+## Cómo funciona
+
+La app usa `speech_to_text` para transcribir lo que dices, reglas en Dart para reconocer el comando y `flutter_tts` para leer la respuesta. La interfaz incluye etiquetas de accesibilidad en los controles de voz y anuncia los cambios de estado a los lectores de pantalla. [Implementación](lib/main.dart)
+
+## Pruebas
+
+```bash
+flutter test
+```
+
+La suite comprueba que «Oye Visión» funcione sola o seguida de un comando, y que una palabra parecida como «visionario» no active el asistente. [Pruebas de activación](test/activation_phrase_test.dart)
